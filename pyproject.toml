@@ -1,0 +1,40 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "claricle"
+# The Python binding's own version. It is independent of the Rust `claricle`
+# crate version pinned in Cargo.toml (0.4.13): the binding is released on its
+# own line and carries whichever engine release Cargo.toml names. The
+# compiled extension reports this value as claricle.__version__.
+version = "0.1.0"
+description = "Python bindings for claricle: conversion and conformance over the 17-format vector, raster and matrix hub"
+readme = "README.md"
+license = { text = "BSD-2-Clause" }
+requires-python = ">=3.10"
+authors = [{ name = "Ribose Inc.", email = "open.source@ribose.com" }]
+keywords = ["claricle", "conversion", "svg", "emf", "pdf", "png", "vector", "raster", "graphics"]
+classifiers = [
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/claricle/claricle-py"
+Source = "https://github.com/claricle/claricle-py"
+Engine = "https://github.com/claricle/claricle-rs"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+module-name = "claricle"
+# Mixed Rust/Python layout: `python/claricle/` carries the package
+# `__init__.py`, the PEP 561 stub `__init__.pyi` and `py.typed`; maturin
+# adds the compiled extension inside the package.
+python-source = "python"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
